@@ -18,6 +18,12 @@ por definir.
 Ver [CONTRIBUTING.md](CONTRIBUTING.md) para el detalle de ramas, commits,
 revisión y merges.
 
+## Decisiones de arquitectura
+
+Las decisiones técnicas acordadas están versionadas en
+[docs/adr/](docs/adr/README.md). La deliberación y las propuestas aún abiertas
+se llevan en la [discusión #11](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11).
+
 ## Seguridad
 
 No publiques vulnerabilidades en issues. Consulta [SECURITY.md](SECURITY.md).
