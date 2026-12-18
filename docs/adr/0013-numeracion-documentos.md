@@ -21,8 +21,10 @@ dispositivo haya estado horas o días sin conexión.
   - **TIPO:** código corto del tipo de documento (catálogo como datos: `AV`,
     `OT`, etc.; ADR-0014, ADR-0015).
   - **CONTRATO:** código corto único por contrato, configurable (ej. `TUR`).
-  - **AÑO:** lo asigna el **servidor** al registrar oficialmente el documento,
-    en hora de negocio `America/Bogota` (no la fecha del dispositivo).
+  - **AÑO:** es el **año de aceptación en el servidor**, en hora de negocio
+    `America/Bogota` (no la fecha de captura del dispositivo). Un documento
+    capturado el 31/12 y sincronizado en enero toma número del año nuevo;
+    `capturado_en` conserva la fecha real de captura (ADR-0015).
   - **CONSECUTIVO:** 5 dígitos, secuencia por `(tipo, contrato, año)` que
     reinicia cada año.
 - **Sin huecos:** el número oficial se genera con bloqueo/transacción y **se

@@ -38,8 +38,12 @@ de Odoo), con scope por fila más flexible que el rol global de Odoo.
   - `user` (FK User)
   - `rol` (roles configurables como datos; ADR-0006)
   - `alcance_tipo` (`GLOBAL`, `CLIENTE`, `CONTRATO`, `CAMPO`)
-  - FK nullable `cliente` / `contrato` / `campo` según el alcance
-    (`CheckConstraint`: solo uno lleno)
+  - FK nullable `cliente` / `contrato` / `campo` según el alcance, con
+    `CheckConstraint` explícito por `alcance_tipo`:
+    - `GLOBAL` → ninguna FK llena
+    - `CLIENTE` → solo `cliente`
+    - `CONTRATO` → solo `contrato`
+    - `CAMPO` → `contrato` **y** `campo`
   - `activo` (bool)
   - El alcance `CAMPO` se interpreta como **`CONTRATO + CAMPO`**: el contrato
     y el campo forman la frontera; filtrar por campo no concede acceso por sí

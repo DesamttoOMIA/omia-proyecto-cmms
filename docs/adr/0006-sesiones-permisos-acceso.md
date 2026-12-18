@@ -24,6 +24,9 @@ revocable y cómoda para técnicos que trabajan en campo, incluso sin conexión.
 - **`LoginRequiredMiddleware`** activo: todo requiere sesión salvo login,
   registro de invitado por invitación, recuperación de contraseña e
   invitación.
+- El **JWT de corta duración** para el sincronizador y la app nativa
+  (ADR-0012) se renueva mientras la sesión de 2 semanas siga vigente; el spike
+  define el mecanismo exacto (rotación/revocación).
 - **Django Admin solo para superusuario `GLOBAL`**; `is_staff` por sí solo no
   da acceso a datos de negocio.
 - **`AccesoUsuario`** es la única fuente de verdad de rol y alcance; el alcance

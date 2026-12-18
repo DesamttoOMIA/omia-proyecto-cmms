@@ -25,19 +25,22 @@ identidad debe separarse de la autorización (`AccesoUsuario`, ADR-0009).
     verificado y nace **sin `AccesoUsuario` activo** hasta que un `GLOBAL` le
     asigne rol y alcance.
   - **Invitado** (usuario externo): **solo por invitación** de un `GLOBAL`
-    con token de un solo uso con caducidad (72 h) asociado al email. El
-    invitado completa el registro, verifica su correo, define contraseña
-    (mínimo 12 caracteres, validadores de Django y Argon2id) y configura
-    **2FA TOTP obligatorio** vía `allauth.mfa` (código QR + 10 códigos de
-    recuperación de un solo uso; opción "recordar este dispositivo" 30 días;
-    reset solo por `GLOBAL` con auditoría). Estados: `pendiente` / `aprobado` /
-    `rechazado` / `bloqueado`; mientras está pendiente solo ve la pantalla
-    "cuenta pendiente de aprobación"; la aprobación/rechazo se hace desde
-    Django Admin en el Módulo 0 y se audita. Nace sin visibilidad hasta tener
-    `AccesoUsuario` activo.
-- **`django-allauth` 65.23.1** como solución única de autenticación y MFA
+    con token de un solo uso con caducidad (72 h) asociado al email. **La
+    invitación es la aprobación**: no hay un segundo paso de aprobación manual
+    (`pendiente`/`rechazado`). El invitado completa el registro, verifica su
+    correo, define contraseña (mínimo 12 caracteres, validadores de Django y
+    Argon2id) y configura **2FA TOTP obligatorio** vía `allauth.mfa` (código
+    QR + 10 códigos de recuperación de un solo uso; opción "recordar este
+    dispositivo" 30 días; reset solo por `GLOBAL` con auditoría). Al completar
+    verificación de email y TOTP la cuenta queda **activa** automáticamente;
+    un `GLOBAL` puede **bloquearla** en cualquier momento y la invitación
+    puede revocarse o expirar antes de usarse. El rol/alcance se define al
+    invitar o después; nace sin visibilidad hasta tener `AccesoUsuario`
+    activo.
+- **`django-allauth` 65.23.x** como solución única de autenticación y MFA
   (`allauth.socialaccount` con proveedor Microsoft, cuentas locales,
-  verificación de email, recuperación de contraseña y `allauth.mfa`).
+  verificación de email, recuperación de contraseña y `allauth.mfa`). La
+  versión exacta queda fijada en `uv.lock`.
 - **Superusuario local de emergencia (break-glass)** para `GLOBAL`, con TOTP,
   credenciales fuera del repositorio y procedimiento documentado.
 - **Emails:** backend de consola en local y SMTP en producción.

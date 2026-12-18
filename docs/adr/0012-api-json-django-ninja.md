@@ -4,7 +4,7 @@
 - **Fecha:** 2026-12-17
 - **Autores:** @DesamttoOMIA, @gajhomia
 - **Temas:** 1, 2, 6
-- **Fuente:** [Respuesta de @gajhomia · Temas 1 y 2](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20455706), [respuesta a las 8 preguntas](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20464216), [respuesta · Temas 1 y 2](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20464599), [confirmación](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20492022) y [detalle de autenticación del sincronizador](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20492022).
+- **Fuente:** [Respuesta de @gajhomia · Temas 1 y 2](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20455706), [respuesta a las 8 preguntas](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20464216), [respuesta · Temas 1 y 2](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20464599) y [confirmación con detalle de autenticación del sincronizador](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20492022).
 
 ## Contexto
 
@@ -25,7 +25,8 @@ alcance deben seguir viviendo en un único lugar (`services`).
   - **Servicio de sincronización** (PowerSync si se elige) y **app nativa**
     (Capacitor si se elige): **JWT de corta duración emitido por Django**, no
     cookie (las cookies dan problemas en la app nativa y el servicio de
-    sincronización no es un navegador). El spike confirma el mecanismo
+    sincronización no es un navegador). El JWT se renueva mientras la sesión
+    de 2 semanas siga vigente (ADR-0006); el spike confirma el mecanismo
     (emisión, expiración, renovación/revocación).
 - **La validación de reglas de negocio y alcance sigue en `services`**; la API
   no duplica lógica y pasa por `visible_to`.

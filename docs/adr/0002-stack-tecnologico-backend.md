@@ -23,7 +23,7 @@ y sin piezas de infraestructura que no tengan un uso real todavía.
 | ORM / migraciones | Django ORM + migraciones (ADR-0004) |
 | API | `django-ninja` 1.8.0 desde el Módulo 0 (soporta Django 6.1; ADR-0012) |
 | Frontend | React + TypeScript + Vite + Mantine (ADR-0011) |
-| Autenticación y MFA | `django-allauth` 65.23.1: Microsoft Entra ID, cuentas locales y TOTP (ADR-0005) |
+| Autenticación y MFA | `django-allauth` 65.23.x: Microsoft Entra ID, cuentas locales y TOTP (ADR-0005; versión exacta en `uv.lock`) |
 | Auditoría | `django-simple-history` (ADR-0008) |
 | Reportes | WeasyPrint + qrcode |
 | Backoffice | Django Admin (solo `GLOBAL`; ADR-0006) |
