@@ -4,8 +4,9 @@ Sistema de gestión de mantenimiento (CMMS) de OMIA.
 
 ## Estado
 
-Proyecto en fase inicial. El stack y la estructura de la aplicación aún están
-por definir.
+Proyecto en fase inicial: se está definiendo la base del **Módulo 0** en la
+[discusión #11](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11).
+Las decisiones técnicas acordadas están en [docs/adr/](docs/adr/README.md).
 
 ## Flujo de trabajo
 
@@ -17,6 +18,12 @@ por definir.
 
 Ver [CONTRIBUTING.md](CONTRIBUTING.md) para el detalle de ramas, commits,
 revisión y merges.
+
+## Decisiones de arquitectura
+
+Las decisiones técnicas acordadas están versionadas en
+[docs/adr/](docs/adr/README.md). La deliberación y las propuestas aún abiertas
+se llevan en la [discusión #11](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11).
 
 ## Seguridad
 

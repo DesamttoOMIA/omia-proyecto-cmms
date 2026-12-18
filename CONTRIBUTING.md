@@ -73,16 +73,18 @@ resueltas. El merge a `main` requiere 1 aprobación y el check
 
 ## Entorno local
 
-El proyecto usa Python 3.12. El entorno virtual `venv/` está excluido del
-repositorio:
+El proyecto usa **Python 3.15** (condicionado a que el CI confirme que todas
+las dependencias instalan; si alguna falla, se usa 3.14). Las dependencias se
+gestionan con **`uv`** (`pyproject.toml` + `uv.lock`) y PostgreSQL 18 corre en
+Docker Compose. El entorno virtual (`.venv/`) está excluido del repositorio:
 
 ```bash
-python3 -m venv venv
-source venv/bin/activate
+uv sync
+source .venv/bin/activate   # opcional; también se puede usar uv run
 ```
 
 ## Reglas de higiene
 
 - No commitear secretos, `.env`, claves ni credenciales.
-- No commitear `venv/` ni archivos de agentes/IDE locales.
+- No commitear `.venv/` (ni `venv/`) ni archivos de agentes/IDE locales.
 - No reescribir historia de ramas compartidas (`force push` bloqueado).
