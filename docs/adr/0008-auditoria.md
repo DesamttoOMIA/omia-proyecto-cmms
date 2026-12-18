@@ -2,9 +2,10 @@
 
 - **Estado:** Aceptada
 - **Fecha:** 2026-12-16
+- **Actualizado:** 2026-12-17
 - **Autores:** @DesamttoOMIA, @gajhomia
 - **Temas:** 1, 6
-- **Fuente:** [Propuesta Tema 6](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20431953) y [respuesta de @gajhomia](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20456265).
+- **Fuente:** [Propuesta Tema 6](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20431953), [respuesta de @gajhomia](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20456265), [respuesta · Núcleo tipo Odoo](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20464596) y [confirmación](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20492022).
 
 ## Contexto
 
@@ -17,9 +18,9 @@ invitado).
 
 - **Auditoría por módulo:** cada módulo muestra quién creó o modificó un
   registro y cuándo.
-- **Autoría en los modelos:** `core.BaseModel` con `created_by`/`updated_by`
-  además de las marcas de tiempo, para atribución básica en todo modelo de
-  negocio.
+- **Autoría en los modelos:** `core.ModeloBase` con `creado_por` /
+  `actualizado_por` además de las marcas de tiempo (ADR-0015), para atribución
+  básica en todo modelo de negocio.
 - **`django-simple-history`** en los modelos de negocio: cada registro guarda
   quién lo creó/modificó y cuándo, con una pantalla **"Historial"** por
   registro.
@@ -31,8 +32,10 @@ invitado).
   - cambios en `AccesoUsuario`.
 - **Acciones hechas desde Django Admin** registradas igual que las de la
   aplicación.
-- El **chatter** completo de Odoo (mensajes, actividades y adjuntos por
-  registro) no entra en esta decisión.
+- **Chatter y actividades** (ADR-0014) se incorporan como capa de
+  colaboración por registro y **conviven** con `simple-history`: el chatter
+  guarda notas, fotos y cambios rastreados (solo agrega, nunca edita) y
+  `simple-history` mantiene la auditoría técnica de cada versión.
 
 ## Alternativas descartadas
 
@@ -49,16 +52,5 @@ invitado).
 
 ## Decisiones relacionadas
 
-ADR-0002 (stack), ADR-0005 (identidad), ADR-0006 (acceso).
-
-## Propuestas abiertas
-
-No forman parte de esta decisión; siguen en discusión en la discusión #11:
-
-- **`core.ModeloBase` con campos de sincronización** (`capturado_en`,
-  `recibido_en`, `actualizado_en`, `archivado_en`) y PK UUIDv7 (propuesta de
-  @gajhomia en el Tema 5).
-- **Chatter como parte del núcleo tipo Odoo del Módulo 0:** línea de tiempo por
-  registro con notas, fotos y cambios rastreados; solo agrega, nunca edita, y
-  convive con `simple-history` (propuesta de @gajhomia).
-- **Actividades** ("Mis pendientes" por usuario) como parte del mismo núcleo.
+ADR-0002 (stack), ADR-0005 (identidad), ADR-0006 (acceso), ADR-0014
+(chatter y actividades), ADR-0015 (modelo base).

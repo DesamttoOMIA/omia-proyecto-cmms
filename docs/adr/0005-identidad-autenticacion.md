@@ -2,9 +2,10 @@
 
 - **Estado:** Aceptada
 - **Fecha:** 2026-12-16
+- **Actualizado:** 2026-12-17
 - **Autores:** @DesamttoOMIA, @gajhomia
 - **Temas:** 6
-- **Fuente:** [Propuesta Tema 6](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20431953) y [respuesta de @gajhomia](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20456265).
+- **Fuente:** [Propuesta Tema 6](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20431953), [respuesta de @gajhomia](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20456265), [respuesta a las 8 preguntas](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20464216), [respuesta · Tema 6](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20464603) y [confirmación](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20492022).
 
 ## Contexto
 
@@ -17,51 +18,53 @@ identidad debe separarse de la autorización (`AccesoUsuario`, ADR-0009).
 
 - **Dos tipos de usuario:**
   - **OMIA** (personal interno): SSO con **Microsoft Entra ID** (Office 365 /
-    Azure) vía `django-allauth`; restringido al tenant de OMIA
-    (`ENTRA_TENANT_ID` por entorno); se rechazan cuentas Microsoft externas;
-    sin contraseña local; el MFA lo gestiona Microsoft Entra ID. El primer
-    login aprovisiona al usuario por email corporativo verificado y nace **sin
-    `AccesoUsuario` activo** hasta que un `GLOBAL` le asigne rol y alcance.
-  - **Invitado** (usuario externo): cuenta local con email + contraseña,
-    verificación de correo y **2FA TOTP obligatorio** vía `allauth.mfa` (código
-    QR + códigos de recuperación).
+    Azure) vía `django-allauth` (`allauth.socialaccount`); restringido al
+    tenant de OMIA (`ENTRA_TENANT_ID` por entorno); se rechazan cuentas
+    Microsoft externas; sin contraseña local; el MFA lo gestiona Microsoft
+    Entra ID. El primer login aprovisiona al usuario por email corporativo
+    verificado y nace **sin `AccesoUsuario` activo** hasta que un `GLOBAL` le
+    asigne rol y alcance.
+  - **Invitado** (usuario externo): **solo por invitación** de un `GLOBAL`
+    con token de un solo uso con caducidad (72 h) asociado al email. El
+    invitado completa el registro, verifica su correo, define contraseña
+    (mínimo 12 caracteres, validadores de Django y Argon2id) y configura
+    **2FA TOTP obligatorio** vía `allauth.mfa` (código QR + 10 códigos de
+    recuperación de un solo uso; opción "recordar este dispositivo" 30 días;
+    reset solo por `GLOBAL` con auditoría). Estados: `pendiente` / `aprobado` /
+    `rechazado` / `bloqueado`; mientras está pendiente solo ve la pantalla
+    "cuenta pendiente de aprobación"; la aprobación/rechazo se hace desde
+    Django Admin en el Módulo 0 y se audita. Nace sin visibilidad hasta tener
+    `AccesoUsuario` activo.
 - **`django-allauth` 65.23.1** como solución única de autenticación y MFA
   (`allauth.socialaccount` con proveedor Microsoft, cuentas locales,
   verificación de email, recuperación de contraseña y `allauth.mfa`).
 - **Superusuario local de emergencia (break-glass)** para `GLOBAL`, con TOTP,
   credenciales fuera del repositorio y procedimiento documentado.
 - **Emails:** backend de consola en local y SMTP en producción.
+- **App nativa:** si el spike elige Capacitor, el login Entra ID se hace con
+  OIDC + PKCE en el navegador del sistema (ADR-0010).
+- **Sincronizador:** la API desde la PWA usa cookie de sesión; el servicio de
+  sincronización y la app nativa usan **JWT de corta duración emitido por
+  Django** (ADR-0012; el spike confirma el mecanismo).
 
 ## Alternativas descartadas
 
 - **`mozilla-django-oidc` 5.0.2** y **`django-two-factor-auth` 1.18.1:** no
   declaran soporte para Django 6.1 y habrían obligado a combinar dos librerías
   sin soporte declarado.
+- **Registro abierto con aprobación:** expone un endpoint público de registro
+  y exige rate limiting/CAPTCHA antes de exponerlo; se cambió a solo por
+  invitación.
 
 ## Consecuencias
 
 - Identidad (allauth) y autorización (`AccesoUsuario`) quedan separadas.
 - El MFA de OMIA depende de Microsoft Entra ID; el de invitados depende de
   `allauth.mfa`.
-- El acceso de invitados queda supeditado al mecanismo de alta y aprobación.
+- La superficie pública de registro desaparece; un `GLOBAL` controla quién
+  puede ser invitado.
 
 ## Decisiones relacionadas
 
-ADR-0002 (stack), ADR-0006 (sesiones y acceso), ADR-0008 (auditoría).
-
-## Propuestas abiertas
-
-No forman parte de esta decisión; siguen en discusión en la discusión #11:
-
-- **Mecanismo de alta de invitados:** registro abierto con aprobación de un
-  `GLOBAL` (propuesta original de @DesamttoOMIA) frente a **solo por
-  invitación** de un `GLOBAL` (sugerencia de @gajhomia).
-- **Detalles del flujo de invitados** propuestos en el Tema 6 y supeditados al
-  punto anterior: verificación de email obligatoria; estados `pendiente` /
-  `aprobado` / `rechazado` / `bloqueado`; mientras está pendiente solo ve la
-  pantalla "cuenta pendiente de aprobación"; aprobación desde Django Admin en
-  el Módulo 0; contraseña de mínimo 12 caracteres con validadores de Django y
-  Argon2id; TOTP con 10 códigos de recuperación de un solo uso, opción
-  "recordar este dispositivo" 30 días y reset solo por `GLOBAL` con auditoría.
-- **Login Entra ID en app nativa** con OIDC + PKCE en el navegador del sistema
-  (requisito si se empaqueta con Capacitor; propuesta de @gajhomia).
+ADR-0002 (stack), ADR-0006 (sesiones y acceso), ADR-0008 (auditoría),
+ADR-0010 (local-first), ADR-0012 (API y tokens).

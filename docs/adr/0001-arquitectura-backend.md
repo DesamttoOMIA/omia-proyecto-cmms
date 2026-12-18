@@ -2,9 +2,10 @@
 
 - **Estado:** Aceptada
 - **Fecha:** 2026-12-16
+- **Actualizado:** 2026-12-17
 - **Autores:** @DesamttoOMIA, @gajhomia
 - **Temas:** 1, 12
-- **Fuente:** [Propuesta Temas 1, 2 y 12](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20401788) y [respuesta de @gajhomia](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20455706); [Tema 12](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20456280).
+- **Fuente:** [Propuesta Temas 1, 2 y 12](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20401788), [respuesta de @gajhomia](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20455706) y [confirmación](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20492022).
 
 ## Contexto
 
@@ -45,21 +46,11 @@ no deben duplicarse entre interfaces.
   lógica.
 - Costos: disciplina de límites entre apps; toda escritura debe pasar por
   `services`.
-- La interfaz de usuario concreta no forma parte de esta decisión (ver
-  propuestas abiertas).
+- La interfaz local-first, el frontend y la API se deciden en ADR-0010,
+  ADR-0011 y ADR-0012. El núcleo tipo Odoo se decide en ADR-0014.
 
 ## Decisiones relacionadas
 
 ADR-0003 (estructura), ADR-0006 (sesiones y acceso), ADR-0009 (modelo de
-acceso).
-
-## Propuestas abiertas
-
-No forman parte de esta decisión; siguen en discusión en la discusión #11:
-
-- **Local-first desde la Entrega 1** (copia SQLite en el dispositivo y motor de
-  sincronización) en lugar de PWA offline en fases posteriores.
-- **Frontend React + Mantine** en lugar de HTMX + Alpine + Tailwind + DaisyUI.
-- **API JSON con `django-ninja`** desde el Módulo 0.
-- **Núcleo tipo Odoo en el Módulo 0:** chatter, motor de flujos, secuencias por
-  contrato, actividades, módulos activables y kit de componentes.
+acceso), ADR-0010 (local-first), ADR-0011 (frontend), ADR-0012 (API),
+ADR-0014 (núcleo tipo Odoo), ADR-0015 (modelo base).

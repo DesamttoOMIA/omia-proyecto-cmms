@@ -2,9 +2,10 @@
 
 - **Estado:** Aceptada
 - **Fecha:** 2026-12-16
+- **Actualizado:** 2026-12-17
 - **Autores:** @DesamttoOMIA, @gajhomia
 - **Temas:** 6
-- **Fuente:** [Propuesta Tema 6](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20431953) y [respuesta de @gajhomia](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20456265).
+- **Fuente:** [Propuesta Tema 6](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20431953), [respuesta de @gajhomia](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20456265) y [confirmación](https://github.com/DesamttoOMIA/omia-proyecto-cmms/discussions/11#discussioncomment-20492022).
 
 ## Contexto
 
@@ -24,8 +25,9 @@ los archivos adjuntos no pueden quedar accesibles por URL adivinable.
 
 ### Protecciones web
 
-- **CSRF activo en todos los POST** (la integración con HTMX queda supeditada a
-  la decisión de frontend).
+- **CSRF activo en todos los POST** de la API con autenticación por cookie
+  (PWA). El sincronizador y la app nativa usan tokens de corta duración
+  emitidos por Django (ADR-0012).
 - **HTTPS obligatorio en producción:** `SECURE_SSL_REDIRECT`, HSTS y proxy
   headers.
 - Headers: `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: same-origin`
@@ -54,9 +56,10 @@ los archivos adjuntos no pueden quedar accesibles por URL adivinable.
 
 - La configuración insegura se detecta antes del despliegue.
 - Los adjuntos quedan protegidos por alcance desde el primer módulo.
-- La CSP estricta se hará cuando exista inventario de scripts/estilos del
-  frontend elegido.
+- La CSP estricta se hará cuando exista inventario de scripts y estilos del
+  frontend React (ADR-0011).
 
 ## Decisiones relacionadas
 
-ADR-0002 (stack), ADR-0006 (sesiones y acceso), ADR-0009 (visibilidad).
+ADR-0002 (stack), ADR-0006 (sesiones y acceso), ADR-0009 (visibilidad),
+ADR-0012 (API y tokens).
